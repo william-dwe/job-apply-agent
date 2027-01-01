@@ -9,7 +9,8 @@ All files private and gitignored, under `applications/`. Design basis: research 
   - `mode` = onsite | hybrid | remote. `source` = LinkedIn | company site | referral | recruiter.
   - `followups` = number of nudges sent (0-2). Blank means unknown, not 0, unless the row is `submitted` by us.
 - `events.md`: append-only history, `| date | id | event | detail |`. Never edit or delete old lines; add a correction line.
-  Events: form filled, submitted, followup sent, screening, interview (detail = round/stage + date), thank-you sent, offer, accepted, rejected, withdrawn, ghosted, note.
+  Events: form filled, submitted, followup sent, screening, interview (detail = round/stage + date), thank-you sent, offer, accepted, rejected, withdrawn, ghosted, account created, note.
+  `account created` is not an application status: leave `status` in `log.md` unchanged.
 - `jd/<id>.md`: posting text saved at apply time (postings disappear).
 
 ## Status values (log.md `status`)

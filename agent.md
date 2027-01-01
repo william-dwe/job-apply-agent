@@ -1,18 +1,18 @@
 # Agent Guide: job-apply-agent
 
-PUBLIC repo. Source of truth for the `job-apply` skill. Hermes reads the skill from `~/.hermes/skills/job-apply`, a symlink into this repo. Anything personal lives in gitignored paths or env vars, never in tracked files.
+PUBLIC repo. Source of truth for the `job-apply` skill. Claude Code reads the skill from `~/.claude/skills/job-apply`, a symlink into the main checkout of this repo (setup: `README.md`). Anything personal lives in gitignored paths or env vars, never in tracked files.
 
 ## Layout
 
 ```
-skills/job-apply/SKILL.md            the skill Hermes runs (edit here, not under ~/.hermes)
+skills/job-apply/SKILL.md            the skill the agent runs (edit here, not through the symlink)
 skills/job-apply/reference/          generic notes: ats-notes.md, tracker.md (tracked)
 skills/job-apply/reference/*-private.md  employer-specific notes (gitignored)
 assets/profile.example.yaml          tracked template
 assets/profile.yaml                  PRIVATE: your details and reusable answers
 assets/upload/                       PRIVATE: resume.pdf, profile.jpg
 assets/leak-extra.txt                PRIVATE: extra strings bin/leak-check must never find (one per line)
-applications/                        PRIVATE except README.md: log.md, events.md, jd/
+applications/                        PRIVATE except README.md: log.md, events.md, accounts.md, jd/
 bin/leak-check                       fails if a private value is in tracked files or history
 ```
 
@@ -20,7 +20,7 @@ bin/leak-check                       fails if a private value is in tracked file
 - Browser: Playwright MCP driving a shared streamed Chromium. `assets/upload/` is mounted read-only into the MCP container as `/home/node/files`; uploads must use those paths.
 - Repo root: env `JOB_APPLY_DIR`, else the repo the skill symlink points into. Browser URL: env `BROWSER_URL`, else `browser_url` in `profile.yaml`.
 - Any `profile.yaml` value written `env:NAME` is read from environment variable `NAME` (`printenv NAME`). Use it for values you do not want on disk.
-- Memory: the shared Chromium has no memory cap; too many tabs OOM-killed the VPS. Keep at most 2 tabs open. Open one tab per job, and close it (`browser_tabs` action `close`) as soon as the application is submitted, skipped, or blocked. Close finished confirmation pages, company-site detours and blank tabs the moment you leave them. Never open a new tab for a lookup when the current one can navigate. Before ending a task, list tabs and close all but one. Prefer `browser_find` or targeted `browser_evaluate` over full snapshots on LinkedIn.
+- Memory: the shared Chromium has no memory cap; too many tabs OOM-killed the VPS. Never leave idle tabs. Keep at most 2 tabs open; use more only when the user allows it and host memory is free. Open one tab per job. A tab waiting for the user is not idle: keep it open; it counts toward the 2, and if both are waiting, ask. Close a job's tab (`browser_tabs` action `close`) only when the application is submitted, skipped or abandoned. Close finished confirmation pages, company-site detours and blank tabs you opened the moment you leave them. Never open a new tab for a lookup when the current one can navigate. Before ending a task, list tabs; of those you opened that are not waiting for the user, close all but one. Prefer `browser_find` or targeted `browser_evaluate` over full snapshots on LinkedIn.
 
 ## Keeping it public-safe
 - Never commit: `assets/*` (except README and example), `applications/*` (except README), `*-private.md`, `.env`, PDFs, images, or anything with real names, emails, phone, salary, private URLs, host paths, or employers you applied to. `.gitignore` is the safety net, not the plan.
@@ -34,5 +34,5 @@ bin/leak-check                       fails if a private value is in tracked file
 - Do not invent answers; unknown or sensitive fields are asked, not guessed. Current salary comes from `profile.yaml` only until `current_salary_expires` (6 months after approval); then ask again and refresh it.
 - Only the user's word moves an application to `submitted` or later, except after an agent-clicked, user-permitted Submit with a confirmation page (see `skills/job-apply/reference/tracker.md`).
 - Edit skills here, then `git commit`. Keep `SKILL.md` short; put site-specific detail in `reference/`.
-- New skill = new directory under `skills/`, then symlink it: `ln -s "$PWD/skills/<name>" ~/.hermes/skills/<name>`.
+- New skill = new directory under `skills/`, then symlink it: `mkdir -p ~/.claude/skills && ln -sfn "$PWD/skills/<name>" ~/.claude/skills/<name>`.
 - The upstream plugin we borrowed ideas from is a sibling clone `../job-apply-plugin` (MIT, written for Claude in Chrome); reference only, don't edit.

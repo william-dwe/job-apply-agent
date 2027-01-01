@@ -1,6 +1,7 @@
 # Copy to profile.yaml and fill in. Never commit profile.yaml (gitignored).
 name: {first: First, last: Last Name}
 email: you@example.com
+account_email: <email>   # used when a job site requires an account
 phone: {country: "+62", number: "8123456789"}
 headline: Your Headline
 links: {linkedin: "https://linkedin.com/in/you", website: "https://example.com", github: "https://github.com/you"}
@@ -15,3 +16,32 @@ current_salary_expires: 2027-01-01
 files: {resume: /home/node/files/resume.pdf, photo: /home/node/files/profile.jpg}
 browser_url: https://browser.example.com   # URL of your streamed browser; env BROWSER_URL overrides
 # Any value may be written env:NAME to read it from an environment variable instead of this file.
+
+# A value still written as <...> counts as missing.
+# Work rights outside your home country
+citizenship: <country>
+work_permits: [<country>]
+needs_visa_sponsorship: <true|false>
+needs_relocation_support: <true|false>
+willing_to_relocate: <true|false>
+
+# Demographics (voluntary on forms; fill only if mandatory, or the user asks)
+demographics:
+  gender: <gender>
+  disability: <none|yes>
+  ethnicity: <ethnicity>
+
+# Self-rated proficiency 1-5 (ratings, not years)
+skill_ratings_out_of_5:
+  <skill>: <1-5>
+
+# Years of work experience per skill
+experience_years:
+  <skill>: <years>
+
+# Standing answers
+relatives_at_employer: <true|false>
+agree_no_ai_in_live_interviews: <true|false>
+
+expected_salary_by_country:
+  <country>: "<currency> <min> - <max>"

@@ -1,11 +1,11 @@
 # Agent Guide: job-apply-agent
 
-PUBLIC repo. Source of truth for the `job-apply` skill. Hermes reads the skill from `~/.hermes/skills/job-apply`, a symlink into this repo. Anything personal lives in gitignored paths or env vars, never in tracked files.
+PUBLIC repo. Source of truth for the `job-apply` skill. Claude Code reads the skill from `~/.claude/skills/job-apply`, a symlink into the main checkout of this repo (setup: `README.md`). Anything personal lives in gitignored paths or env vars, never in tracked files.
 
 ## Layout
 
 ```
-skills/job-apply/SKILL.md            the skill Hermes runs (edit here, not under ~/.hermes)
+skills/job-apply/SKILL.md            the skill the agent runs (edit here, not through the symlink)
 skills/job-apply/reference/          generic notes: ats-notes.md, tracker.md (tracked)
 skills/job-apply/reference/*-private.md  employer-specific notes (gitignored)
 assets/profile.example.yaml          tracked template
@@ -34,5 +34,5 @@ bin/leak-check                       fails if a private value is in tracked file
 - Do not invent answers; unknown or sensitive fields are asked, not guessed. Current salary comes from `profile.yaml` only until `current_salary_expires` (6 months after approval); then ask again and refresh it.
 - Only the user's word moves an application to `submitted` or later, except after an agent-clicked, user-permitted Submit with a confirmation page (see `skills/job-apply/reference/tracker.md`).
 - Edit skills here, then `git commit`. Keep `SKILL.md` short; put site-specific detail in `reference/`.
-- New skill = new directory under `skills/`, then symlink it: `ln -s "$PWD/skills/<name>" ~/.hermes/skills/<name>`.
+- New skill = new directory under `skills/`, then symlink it: `ln -s "$PWD/skills/<name>" ~/.claude/skills/<name>`.
 - The upstream plugin we borrowed ideas from is a sibling clone `../job-apply-plugin` (MIT, written for Claude in Chrome); reference only, don't edit.

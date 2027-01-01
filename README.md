@@ -14,7 +14,7 @@ shared browser you can watch, and stops so you can review. It clicks Submit only
 2. Put your CV and (if forms want it) photo in `assets/upload/`.
 3. Log in to LinkedIn once in the streamed browser (it keeps the session).
 4. In the main checkout (the one holding `assets/` and `applications/`), install the skill:
-   `ln -s "$PWD/skills/job-apply" ~/.claude/skills/job-apply`
+   `mkdir -p ~/.claude/skills && ln -sfn "$PWD/skills/job-apply" ~/.claude/skills/job-apply`
 5. In the same checkout, register the browser tools. The server must be named `playwright`:
    `claude mcp add --scope local --transport http playwright <mcp-url>`
 6. Start a new Claude session in that checkout. Git worktrees do not contain the private files, so never link the

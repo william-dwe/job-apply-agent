@@ -1,7 +1,7 @@
 # Copy to profile.yaml and fill in. Never commit profile.yaml (gitignored).
 name: {first: First, last: Last Name}
 email: you@example.com
-account_email: you@example.com   # used when a job site requires an account
+account_email: <email>   # used when a job site requires an account
 phone: {country: "+62", number: "8123456789"}
 headline: Your Headline
 links: {linkedin: "https://linkedin.com/in/you", website: "https://example.com", github: "https://github.com/you"}
@@ -17,6 +17,7 @@ files: {resume: /home/node/files/resume.pdf, photo: /home/node/files/profile.jpg
 browser_url: https://browser.example.com   # URL of your streamed browser; env BROWSER_URL overrides
 # Any value may be written env:NAME to read it from an environment variable instead of this file.
 
+# A value still written as <...> counts as missing.
 # Work rights outside your home country
 citizenship: <country>
 work_permits: [<country>]
@@ -24,7 +25,7 @@ needs_visa_sponsorship: <true|false>
 needs_relocation_support: <true|false>
 willing_to_relocate: <true|false>
 
-# Demographics (voluntary on forms; fill only if mandatory or asked)
+# Demographics (voluntary on forms; fill only if mandatory, or the user asks)
 demographics:
   gender: <gender>
   disability: <none|yes>

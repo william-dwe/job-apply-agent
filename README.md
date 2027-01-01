@@ -10,7 +10,7 @@ shared browser you can watch, and stops so you can review. It clicks Submit only
 - **Tracker** (private, gitignored): `applications/log.md`, `events.md`, `jd/`. Format: `skills/job-apply/reference/tracker.md`.
 
 ## Setup
-1. `cp assets/profile.example.yaml assets/profile.yaml` and fill it in.
+1. `cp assets/profile.example.yaml assets/profile.yaml` and fill it in. Delete any example line you do not want answered.
 2. Put your CV and (if forms want it) photo in `assets/upload/`.
 3. Log in to LinkedIn once in the streamed browser (it keeps the session).
 4. In the main checkout (the one holding `assets/` and `applications/`), install the skill:
@@ -34,6 +34,8 @@ who can reach it controls the logged-in browser.
 ## Use
 Tell the Claude agent: "apply to https://www.linkedin.com/jobs/view/<id>/". It reports the job, fills the form, and lists what it
 could not answer. It attempts any CAPTCHA (max 2 retries, then asks you). You check the form at the browser URL and submit, or tell the agent to. It fills mandatory fields only.
+When a site requires an account to apply, it may create one with `account_email` and keeps the password in
+`applications/accounts.md`.
 
 ## Status
 v0.1 was run with Hermes. With Claude Code only opening a public page has been tested, not a form or an upload.

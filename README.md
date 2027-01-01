@@ -35,7 +35,8 @@ who can reach it controls the logged-in browser.
 Tell the Claude agent: "apply to https://www.linkedin.com/jobs/view/<id>/". It reports the job, fills the form, and lists what it
 could not answer. It attempts any CAPTCHA (max 2 retries, then asks you). You check the form at the browser URL and submit, or tell the agent to. It fills mandatory fields only.
 When a site requires an account to apply, it may create one with `account_email` and keeps the password in
-`applications/accounts.md`.
+`applications/accounts.md`. It does this on its own only on the employer's domain or a known job system (Greenhouse,
+Lever, Workday, Ashby, SmartRecruiters, LinkedIn; exact hosts in the skill). On any other site it asks you first.
 
 ## Status
 v0.1 was run with Hermes. With Claude Code only opening a public page has been tested, not a form or an upload.

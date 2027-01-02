@@ -16,13 +16,13 @@ All files private and gitignored, under `applications/`. Design basis: research 
 ## Status values (log.md `status`)
 partly filled, form filled, submitted, screening, interview, offer, accepted, closed.
 `closed` carries its reason in the last event: rejected | withdrawn | ghosted | no response.
-Status in `log.md` always equals the latest event. Update both in the same step. A required field left blank for the user (e.g. an opinion question) keeps the status `partly filled` until the user's answer is in, then `form filled`.
+Status in `log.md` always equals the latest event. Update both in the same step. A required field left blank for the user (e.g. an opinion question) keeps the status `partly filled` until the user's answer is in, then `form filled`. An application on both LinkedIn and the company site has two rows with one id: name the site (`linkedin` or `company site`) in the detail of every event, and each row's status follows the latest event for its site.
 
 ## Rules
 - Only the user's word moves a row to `submitted` or beyond. Exception: when you clicked Submit with the user's permission and the confirmation page appeared, set `submitted` and log that the agent submitted. Never infer any other status from a page.
 - `cv_version` = `<file> sha <first 8 of sha256>`; Easy Apply adds `(LinkedIn copy)`. The hash-to-LinkedIn-copy map lives in `applications/cv-versions.md` (private).
 - Unknown or unobservable fields stay blank. No excitement score, no invented rejection reason.
-- On `submitted`: set `applied_on`, `next_action` = follow up, `next_on` = applied_on + 14 days.
+- On `submitted`: set `applied_on`, `next_action` = follow up, `next_on` = applied_on + 14 days. For a LinkedIn posting you submitted, put its age, as shown before the LinkedIn click, in the event detail.
 - Max 2 follow-ups (the second one week after the first). After the second with no reply, ask the user whether to close.
 - Ghosted: no reply 21 days after `last_event_on` and followups used. Ask the user first; then log `ghosted` and set `closed`.
 - After an `interview` event, remind the user to send a thank-you within 24 hours.

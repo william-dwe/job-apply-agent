@@ -5,7 +5,7 @@ shared browser you can watch, and stops so you can review. It clicks Submit only
 
 ## Pieces
 - **Skill** `skills/job-apply`: instructions for a Claude agent (Claude Code, e.g. in Orca).
-- **Browser**: any streamed Chromium + Playwright MCP exposing `mcp__playwright__*` tools, with `assets/upload/` mounted read-only at `/home/node/files`. Its URL goes in `browser_url` (profile.yaml) or env `BROWSER_URL`.
+- **Browser**: any streamed Chromium + Playwright MCP exposing `mcp__playwright__*` tools, with `assets/upload/` mounted read-only at the same absolute path (`<repo root>/assets/upload/`). Its URL goes in `browser_url` (profile.yaml) or env `BROWSER_URL`.
 - **Assets** (private, gitignored): `assets/profile.yaml`, `assets/upload/resume.pdf`, `assets/upload/profile.jpg`.
 - **Tracker** (private, gitignored): `applications/log.md`, `events.md`, `jd/`. Format: `skills/job-apply/reference/tracker.md`.
 

@@ -17,7 +17,7 @@ bin/leak-check                       fails if a private value is in tracked file
 ```
 
 ## How it runs
-- Browser: Playwright MCP driving a shared streamed Chromium. `assets/upload/` is mounted read-only into the MCP container as `/home/node/files`; uploads must use those paths.
+- Browser: Playwright MCP driving a shared streamed Chromium. `assets/upload/` is mounted read-only into the MCP container at the same absolute path (`<repo root>/assets/upload/`); uploads must use those paths.
 - Repo root: env `JOB_APPLY_DIR`, else the repo the skill symlink points into. Browser URL: env `BROWSER_URL`, else `browser_url` in `profile.yaml`.
 - Any `profile.yaml` value written `env:NAME` is read from environment variable `NAME` (`printenv NAME`). Use it for values you do not want on disk.
 - Memory: the shared Chromium has no memory cap; too many tabs OOM-killed the VPS. Never leave idle tabs. Keep at most 2 tabs open; use more only when the user allows it and host memory is free. Open one tab per job. A tab waiting for the user is not idle: keep it open; it counts toward the 2, and if both are waiting, ask. Close a job's tab (`browser_tabs` action `close`) only when the application is submitted, skipped or abandoned. Close finished confirmation pages, company-site detours and blank tabs you opened the moment you leave them. Never open a new tab for a lookup when the current one can navigate. Before ending a task, list tabs; of those you opened that are not waiting for the user, close all but one. Prefer `browser_find` or targeted `browser_evaluate` over full snapshots on LinkedIn.

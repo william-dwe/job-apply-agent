@@ -9,14 +9,14 @@ All files private and gitignored, under `applications/`. Design basis: research 
   - `mode` = onsite | hybrid | remote. `source` = LinkedIn | company site | referral | recruiter.
   - `followups` = number of nudges sent (0-2). Blank means unknown, not 0, unless the row is `submitted` by us.
 - `events.md`: append-only history, `| date | id | event | detail |`. Never edit or delete old lines; add a correction line.
-  Events: form filled, submitted, followup sent, screening, interview (detail = round/stage + date), thank-you sent, offer, accepted, rejected, withdrawn, ghosted, account created, note.
+  Events: partly filled, form filled, submitted, followup sent, screening, interview (detail = round/stage + date), thank-you sent, offer, accepted, rejected, withdrawn, ghosted, account created, note.
   `account created` is not an application status: leave `status` in `log.md` unchanged.
 - `jd/<id>.md`: posting text saved at apply time (postings disappear).
 
 ## Status values (log.md `status`)
-form filled, submitted, screening, interview, offer, accepted, closed.
+partly filled, form filled, submitted, screening, interview, offer, accepted, closed.
 `closed` carries its reason in the last event: rejected | withdrawn | ghosted | no response.
-Status in `log.md` always equals the latest event. Update both in the same step.
+Status in `log.md` always equals the latest event. Update both in the same step. A required field left blank for the user (e.g. an opinion question) keeps the status `partly filled` until the user's answer is in, then `form filled`.
 
 ## Rules
 - Only the user's word moves a row to `submitted` or beyond. Exception: when you clicked Submit with the user's permission and the confirmation page appeared, set `submitted` and log that the agent submitted. Never infer any other status from a page.

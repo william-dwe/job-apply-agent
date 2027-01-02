@@ -16,7 +16,7 @@ All files private and gitignored, under `applications/`. Design basis: research 
 ## Status values (log.md `status`)
 partly filled, form filled, submitted, screening, interview, offer, accepted, closed.
 `closed` carries its reason in the last event: rejected | withdrawn | ghosted | no response.
-Status in `log.md` always equals the latest event. Update both in the same step. A required field left blank for the user (e.g. an opinion question) keeps the status `partly filled` until the user's answer is in, then `form filled`.
+Status in `log.md` always equals the latest event. Update both in the same step. A required field left blank for the user (e.g. an opinion question) keeps the status `partly filled` until the user's answer is in, then `form filled`. An application on both LinkedIn and the company site has two rows with one id: name the site (`linkedin` or `company site`) in the detail of every event, and each row's status follows the latest event for its site.
 
 ## Rules
 - Only the user's word moves a row to `submitted` or beyond. Exception: when you clicked Submit with the user's permission and the confirmation page appeared, set `submitted` and log that the agent submitted. Never infer any other status from a page.
